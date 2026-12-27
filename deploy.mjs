@@ -50,4 +50,5 @@ const res = spawnSync("/opt/hatch/bin/cloudflare",
   { encoding: "utf8", maxBuffer: 20 * 1024 * 1024 });
 process.stdout.write(res.stdout || "");
 process.stderr.write(res.stderr || "");
+if (res.error) console.error("deploy spawn failed:", res.error.message);
 process.exit(res.status ?? 1);
