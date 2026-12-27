@@ -53,7 +53,7 @@ progress::-moz-progress-bar{background:var(--mint)}
 #choices b{display:block;color:var(--mint);font-size:20px}
 #choices button:last-child b{color:#d6b6ff;text-align:right}
 .meters{display:grid;gap:clamp(6px,1.3svh,13px);margin:10px 0}
-.meters>div{grid-template-columns:6.4em 1fr 6.4em;align-items:center;font-size:13px;text-align:left;gap:6px;font-variant-numeric:tabular-nums}
+.meters>div{grid-template-columns:7.4em 1fr 7.4em;align-items:center;font-size:12px;text-align:left;gap:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .meters span:last-child{text-align:right;color:#d8baff}
 .meters span:first-child{color:var(--mint)}
 .meters i,.meters u{height:7px;background:#be98ef;border-radius:9px;display:block}
