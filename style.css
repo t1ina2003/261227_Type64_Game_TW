@@ -9,7 +9,9 @@ header{height:56px}
 .tip-icon{font-size:34px;color:var(--mint);text-shadow:0 0 18px #42ffdc88;animation:float 3s ease-in-out infinite}
 .tip-card h2{margin:8px 0 10px;color:#fff3d2}
 .tip-card p{color:var(--dim);font-size:14px;line-height:1.7;margin-bottom:20px}
-.tip-card button{display:block;width:100%;border-radius:16px}
+.tip-card button,.tip-card a{display:block;width:100%;border-radius:16px;text-decoration:none;font-weight:700}
+.tip-arrow{position:fixed;right:26px;bottom:74px;font-size:52px;color:var(--mint);text-shadow:0 0 22px #42ffdc;animation:tip-bounce .8s ease-in-out infinite alternate}
+@keyframes tip-bounce{from{transform:translate(0,0)}to{transform:translate(8px,10px)}}
 .tip-open{background:linear-gradient(120deg,#a9ffe1,#4de2cf);color:#062b35;border-color:#abfff3;font-size:18px;padding:16px;box-shadow:0 8px 28px #42ffdc44}
 .tip-stay{margin-top:10px;background:none;border:0;box-shadow:none;color:var(--dim);font-weight:500;padding:10px}
 @keyframes tip-fade{from{opacity:0}}
