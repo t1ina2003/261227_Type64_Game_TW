@@ -86,7 +86,7 @@ soundLabel();
     <div class="tip-icon">✦</div>
     <h2>用瀏覽器開啟更順暢</h2>
     <p>如果是在 App 裡開啟，滑一滑很容易不小心關掉；<br>換到瀏覽器玩，進度也會保存下來。</p>
-    <button class="tip-open" data-do="open-browser">用瀏覽器開啟 →</button>
+    <a class="tip-open" data-do="open-browser" href="${location.origin + location.pathname}" target="_blank" rel="noopener">用瀏覽器開啟 →</a>
     <button class="tip-stay" data-do="dismiss-tip">先這樣玩就好</button>
   </div>`;
   document.body.append(bar);
@@ -366,7 +366,7 @@ async function download(t) {
   const a=document.createElement("a");a.download=t.code+".png";a.href=canvas.toDataURL();a.click();
 }
 document.addEventListener("click",e=>{
-  const b=e.target.closest("button");
+  const b=e.target.closest("button, a[data-do]");
   if(!b) return;
   const {do:action,id}=b.dataset;
   if(action==="sound") {
@@ -391,13 +391,26 @@ document.addEventListener("click",e=>{
         location.href = "intent://" + location.host + location.pathname
           + "#Intent;scheme=https;action=android.intent.action.VIEW;end"; // 交給系統預設瀏覽器
       } else {
-        // iOS：先試新分頁，再試 Safari scheme；都被擋下就提示右上角選單
-        window.open(url, "_blank");
-        setTimeout(() => { if (!document.hidden) location.href = "x-safari-" + url; }, 500);
+        // iOS：<a target="_blank"> 本身先試跳轉；還留在原地就換成手動引導卡
+        setTimeout(() => { if (!document.hidden) location.href = "x-safari-" + url; }, 600);
         setTimeout(() => {
-          if (!document.hidden) toast("若沒自動跳轉，請點右上角「⋯」選在瀏覽器開啟");
-        }, 1800);
+          if (document.hidden) return;
+          const card = document.querySelector(".tip-card");
+          if (!card) return;
+          card.innerHTML = `<div class="tip-icon">🧭</div>
+            <h2>差一步就跳出去了</h2>
+            <p>這個 App 把自動跳轉擋下來了。<br>點畫面<b>右下角的指南針圖示</b>，<br>就能用瀏覽器開啟；或用分享選單選瀏覽器。</p>
+            <button class="tip-open" data-do="share-link">開啟分享選單</button>
+            <button class="tip-stay" data-do="dismiss-tip">先這樣玩就好</button>
+            <div class="tip-arrow">↘</div>`;
+        }, 1500);
       }
+      break;
+    }
+    case "share-link": {
+      const url = location.origin + location.pathname;
+      if (navigator.share) navigator.share({title: document.title, url}).catch(()=>{});
+      else toast("請點右下角指南針圖示，用瀏覽器開啟");
       break;
     }
     case "dismiss-tip":
