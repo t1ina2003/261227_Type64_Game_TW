@@ -4,10 +4,16 @@ body{margin:0;background:radial-gradient(ellipse at 50% 20%,#17375688,transparen
 main,header{width:min(100%,540px);margin:auto;padding:0 18px;text-align:center}
 header,.row,.filters{display:flex;align-items:center;justify-content:space-between;gap:10px}
 header{height:56px}
-.webview-tip{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(120deg,#123c3a,#173756);border-bottom:1px solid var(--mint);font-size:13px;line-height:1.45;text-align:left}
-.webview-tip span{flex:1}
-.webview-tip button{flex:none;padding:7px 11px;font-size:13px;border-radius:30px;background:#0b2233}
-.webview-tip button:first-of-type{background:var(--mint);color:#062b35;border-color:var(--mint)}
+.webview-tip{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:#020815b8;backdrop-filter:blur(6px);animation:tip-fade .3s both}
+.tip-card{width:min(100%,360px);text-align:center;padding:30px 24px 22px;border-radius:26px;color:#f4f7ff;background:radial-gradient(ellipse at top,#1d4a4a,#101e35 78%);border:1px solid var(--mint);outline:1px solid #70f5dc66;outline-offset:-7px;box-shadow:0 24px 60px #000c,0 0 44px #42ffdc33;animation:tip-pop .38s cubic-bezier(.2,1.6,.4,1) both}
+.tip-icon{font-size:34px;color:var(--mint);text-shadow:0 0 18px #42ffdc88;animation:float 3s ease-in-out infinite}
+.tip-card h2{margin:8px 0 10px;color:#fff3d2}
+.tip-card p{color:var(--dim);font-size:14px;line-height:1.7;margin-bottom:20px}
+.tip-card button{display:block;width:100%;border-radius:16px}
+.tip-open{background:linear-gradient(120deg,#a9ffe1,#4de2cf);color:#062b35;border-color:#abfff3;font-size:18px;padding:16px;box-shadow:0 8px 28px #42ffdc44}
+.tip-stay{margin-top:10px;background:none;border:0;box-shadow:none;color:var(--dim);font-weight:500;padding:10px}
+@keyframes tip-fade{from{opacity:0}}
+@keyframes tip-pop{from{opacity:0;transform:translateY(26px) scale(.92)}}
 body{overscroll-behavior-y:none}
 button,input,select{font:inherit;color:inherit;background:#14253e;border:1px solid var(--line);border-radius:15px;padding:14px 10px;min-width:0}
 button{cursor:pointer;font-weight:700;transition:transform .22s cubic-bezier(.2,2,.4,1),border-color .2s;box-shadow:inset 0 1px #ffffff0c;touch-action:manipulation}

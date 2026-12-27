@@ -80,9 +80,16 @@ soundLabel();
   try { if (localStorage.getItem("type64-tip")) return; } catch {}
   const bar = document.createElement("div");
   bar.className = "webview-tip";
-  bar.innerHTML = `<span>如果是在 App 裡開啟，容易誤滑關閉；用瀏覽器開啟更順暢，進度也會保存。</span>
-    <button data-do="open-browser">用瀏覽器開啟 →</button><button data-do="dismiss-tip" aria-label="關閉提示">知道了</button>`;
-  document.body.prepend(bar);
+  bar.setAttribute("role", "dialog");
+  bar.setAttribute("aria-label", "建議用瀏覽器開啟");
+  bar.innerHTML = `<div class="tip-card">
+    <div class="tip-icon">✦</div>
+    <h2>用瀏覽器開啟更順暢</h2>
+    <p>如果是在 App 裡開啟，滑一滑很容易不小心關掉；<br>換到瀏覽器玩，進度也會保存下來。</p>
+    <button class="tip-open" data-do="open-browser">用瀏覽器開啟 →</button>
+    <button class="tip-stay" data-do="dismiss-tip">先這樣玩就好</button>
+  </div>`;
+  document.body.append(bar);
 })();
 
 function avatar(code) {
