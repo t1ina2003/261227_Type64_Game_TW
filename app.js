@@ -70,17 +70,17 @@ document.addEventListener("pointerdown",activate);
 document.addEventListener("keydown",activate);
 soundLabel();
 
-// App 內建瀏覽器（Threads / IG / LINE / Muse 等）容易誤滑關閉，提示改用瀏覽器開啟
+// App 內建瀏覽器容易誤滑關閉，提示改用瀏覽器開啟。
+// 部分 App（如 Muse）的內建瀏覽器與 Safari 無法從網頁端區分，
+// 因此手機首次開啟一律提示一次，文案用條件句；按「知道了」後永久不再顯示。
 (function webviewTip() {
-  const ua = navigator.userAgent || "";
-  const inApp = /FBAN|FBAV|Instagram|Line\/|Threads|MicroMessenger|TikTok|musical_ly|Snapchat/i.test(ua)
-    || (/iPhone|iPad|iPod/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua))
-    || (/Android/.test(ua) && /; wv\)/.test(ua));
-  if (!inApp) return;
+  const mobile = matchMedia("(pointer:coarse)").matches && innerWidth < 900;
+  const standalone = matchMedia("(display-mode:standalone)").matches || navigator.standalone;
+  if (!mobile || standalone) return;
   try { if (localStorage.getItem("type64-tip")) return; } catch {}
   const bar = document.createElement("div");
   bar.className = "webview-tip";
-  bar.innerHTML = `<span>在 App 裡開啟容易誤滑關閉，用瀏覽器開啟更順暢，進度也會保存。</span>
+  bar.innerHTML = `<span>如果是在 App 裡開啟，容易誤滑關閉；用瀏覽器開啟更順暢，進度也會保存。</span>
     <button data-do="open-browser">用瀏覽器開啟 →</button><button data-do="dismiss-tip" aria-label="關閉提示">知道了</button>`;
   document.body.prepend(bar);
 })();
