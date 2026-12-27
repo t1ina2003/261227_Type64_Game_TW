@@ -70,6 +70,21 @@ document.addEventListener("pointerdown",activate);
 document.addEventListener("keydown",activate);
 soundLabel();
 
+// App 內建瀏覽器（Threads / IG / LINE / Muse 等）容易誤滑關閉，提示改用瀏覽器開啟
+(function webviewTip() {
+  const ua = navigator.userAgent || "";
+  const inApp = /FBAN|FBAV|Instagram|Line\/|Threads|MicroMessenger|TikTok|musical_ly|Snapchat/i.test(ua)
+    || (/iPhone|iPad|iPod/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua))
+    || (/Android/.test(ua) && /; wv\)/.test(ua));
+  if (!inApp) return;
+  try { if (sessionStorage.getItem("type64-tip")) return; } catch {}
+  const bar = document.createElement("div");
+  bar.className = "webview-tip";
+  bar.innerHTML = `<span>在 App 裡開啟容易誤滑關閉，點右上角「⋯」用瀏覽器開啟會更順暢，進度也會保存。</span>
+    <button data-do="copy-link">複製連結</button><button data-do="dismiss-tip" aria-label="關閉提示">知道了</button>`;
+  document.body.prepend(bar);
+})();
+
 function avatar(code) {
   const [e,s,t,j,a,h]=code.replaceAll("-","");
   const [hair,light,coat]=t==="T"?["#354979","#8ab9fc","#43bebe"]:["#87476e","#ffb8ca","#f19778"];
@@ -360,6 +375,17 @@ document.addEventListener("click",e=>{
     case "close":modal.close();break;
     case "jump":$("#tier"+id).scrollIntoView({behavior:"smooth"});break;
     case "pick":pick(b);break;
+    case "copy-link": {
+      const link = location.origin + location.pathname;
+      (navigator.clipboard?.writeText(link) || Promise.reject())
+        .then(()=>toast("連結已複製，貼到瀏覽器開啟"))
+        .catch(()=>window.prompt("請複製連結到瀏覽器開啟", link));
+      break;
+    }
+    case "dismiss-tip":
+      try { sessionStorage.setItem("type64-tip","1"); } catch {}
+      document.querySelector(".webview-tip")?.remove();
+      break;
     case "share":share();break;
     case "png":download(result.t).catch(()=>toast("下載失敗，請再試一次"));break;
   }
