@@ -77,7 +77,7 @@ soundLabel();
     || (/iPhone|iPad|iPod/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua))
     || (/Android/.test(ua) && /; wv\)/.test(ua));
   if (!inApp) return;
-  try { if (sessionStorage.getItem("type64-tip")) return; } catch {}
+  try { if (localStorage.getItem("type64-tip")) return; } catch {}
   const bar = document.createElement("div");
   bar.className = "webview-tip";
   bar.innerHTML = `<span>在 App 裡開啟容易誤滑關閉，點右上角「⋯」用瀏覽器開啟會更順暢，進度也會保存。</span>
@@ -383,7 +383,7 @@ document.addEventListener("click",e=>{
       break;
     }
     case "dismiss-tip":
-      try { sessionStorage.setItem("type64-tip","1"); } catch {}
+      try { localStorage.setItem("type64-tip","1"); } catch {}
       document.querySelector(".webview-tip")?.remove();
       break;
     case "share":share();break;
