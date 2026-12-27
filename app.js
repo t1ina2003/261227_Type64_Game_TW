@@ -80,8 +80,8 @@ soundLabel();
   try { if (localStorage.getItem("type64-tip")) return; } catch {}
   const bar = document.createElement("div");
   bar.className = "webview-tip";
-  bar.innerHTML = `<span>在 App 裡開啟容易誤滑關閉，點右上角「⋯」用瀏覽器開啟會更順暢，進度也會保存。</span>
-    <button data-do="copy-link">複製連結</button><button data-do="dismiss-tip" aria-label="關閉提示">知道了</button>`;
+  bar.innerHTML = `<span>在 App 裡開啟容易誤滑關閉，用瀏覽器開啟更順暢，進度也會保存。</span>
+    <button data-do="open-browser">用瀏覽器開啟 →</button><button data-do="dismiss-tip" aria-label="關閉提示">知道了</button>`;
   document.body.prepend(bar);
 })();
 
@@ -375,11 +375,22 @@ document.addEventListener("click",e=>{
     case "close":modal.close();break;
     case "jump":$("#tier"+id).scrollIntoView({behavior:"smooth"});break;
     case "pick":pick(b);break;
-    case "copy-link": {
-      const link = location.origin + location.pathname;
-      (navigator.clipboard?.writeText(link) || Promise.reject())
-        .then(()=>toast("連結已複製，貼到瀏覽器開啟"))
-        .catch(()=>window.prompt("請複製連結到瀏覽器開啟", link));
+    case "open-browser": {
+      const url = location.origin + location.pathname;
+      const ua = navigator.userAgent || "";
+      if (/Line\//i.test(ua)) {
+        location.href = url + "?openExternalBrowser=1"; // LINE 官方參數：強制外部瀏覽器
+      } else if (/Android/.test(ua)) {
+        location.href = "intent://" + location.host + location.pathname
+          + "#Intent;scheme=https;action=android.intent.action.VIEW;end"; // 交給系統預設瀏覽器
+      } else {
+        // iOS：先試新分頁，再試 Safari scheme；都被擋下就提示右上角選單
+        window.open(url, "_blank");
+        setTimeout(() => { if (!document.hidden) location.href = "x-safari-" + url; }, 500);
+        setTimeout(() => {
+          if (!document.hidden) toast("若沒自動跳轉，請點右上角「⋯」選在瀏覽器開啟");
+        }, 1800);
+      }
       break;
     }
     case "dismiss-tip":
